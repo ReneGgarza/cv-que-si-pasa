@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="CV Que Sí Pasa: pega la vacante, adapta tu CV con las palabras clave que busca el reclutador y descarga un CV limpio de una columna, listo para los filtros ATS. Gratis, sin registro, todo en tu navegador." />
+    <link rel="icon" href="data:," />
+    <title>CV Que Sí Pasa — MVP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef2ee;
+        --bg-soft: #e3eae3;
+        --surface: #ffffff;
+        --surface-2: #f4f7f4;
+        --ink: #12211b;
+        --ink-2: #43554c;
+        --ink-3: #6d7f75;
+        --line: #d3ddd4;
+        --brand: #0b6b4f;
+        --brand-strong: #08543e;
+        --brand-soft: #e0f0e8;
+        --accent: #e8a33d;
+        --accent-ink: #7a4d05;
+        --danger: #b23a32;
+        --danger-soft: #fbeae8;
+        --ok: #0b6b4f;
+        --shadow: 0 10px 30px rgba(18, 33, 27, 0.10);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1411;
+          --bg-soft: #111b16;
+          --surface: #16211b;
+          --surface-2: #1b2921;
+          --ink: #e9f1ec;
+          --ink-2: #b3c4ba;
+          --ink-3: #84978b;
+          --line: #2a3a31;
+          --brand: #35b586;
+          --brand-strong: #5cc79e;
+          --brand-soft: #143327;
+          --accent: #f0b95a;
+          --accent-ink: #f5cd85;
+          --danger: #e07a72;
+          --danger-soft: #3a1f1c;
+          --ok: #35b586;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, input, select, textarea { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: var(--brand-strong);
+        color: #f2f8f4;
+        padding: 34px 0 30px;
+        border-bottom: 6px solid var(--accent);
+      }
+      @media (prefers-color-scheme: dark) { .hero { background: #0a2e22; } }
+      .hero-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+      .logo {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-weight: 900; font-size: 1.35rem; letter-spacing: -0.02em;
+      }
+      .logo-mark {
+        width: 38px; height: 38px; border-radius: 10px; flex: none;
+        background: var(--accent); color: #23180a;
+        display: grid; place-items: center;
+      }
+      .logo-mark svg { width: 22px; height: 22px; }
+      .hero-price {
+        margin-left: auto; font-family: "IBM Plex Mono", monospace; font-size: 0.82rem;
+        background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28);
+        padding: 7px 12px; border-radius: 999px; white-space: nowrap;
+      }
+      .hero h1 {
+        margin: 20px 0 8px; font-size: clamp(1.9rem, 5.4vw, 3.1rem);
+        line-height: 1.04; font-weight: 900; letter-spacing: -0.03em; max-width: 16ch;
+      }
+      .hero h1 .hl { color: var(--accent); }
+      .hero p.lede { margin: 0; max-width: 58ch; font-size: 1.06rem; color: #d7e8dd; }
+      .hero-steps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding: 0; list-style: none; }
+      .hero-steps li {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.20);
+        border-radius: 999px; padding: 7px 13px 7px 8px; font-size: 0.9rem; font-weight: 600;
+      }
+      .hero-steps .n {
+        width: 24px; height: 24px; border-radius: 50%; flex: none;
+        background: var(--accent); color: #23180a; font-weight: 800; font-size: 0.82rem;
+        display: grid; place-items: center;
+      }
+      .hero-note { margin-top: 16px; font-size: 0.88rem; color: #bcd6c6; max-width: 62ch; }
+
+      /* ---------- Layout ---------- */
+      main { padding: 26px 0 10px; }
+      .step {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 22px; margin-bottom: 20px;
+      }
+      .step-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 6px; }
+      .step-num {
+        width: 34px; height: 34px; border-radius: 10px; flex: none;
+        background: var(--brand); color: #fff; font-weight: 800;
+        display: grid; place-items: center; font-size: 1rem;
+      }
+      @media (prefers-color-scheme: dark) { .step-num { color: #08130d; } }
+      .step-head h2 { margin: 2px 0 2px; font-size: 1.28rem; font-weight: 800; letter-spacing: -0.015em; }
+      .step-head p { margin: 0; color: var(--ink-2); font-size: 0.95rem; }
+      .step-body { margin-top: 14px; }
+
+      label.flabel { display: block; font-weight: 700; font-size: 0.92rem; margin: 0 0 6px; }
+      .hint { font-size: 0.85rem; color: var(--ink-3); margin-top: 6px; }
+      textarea, input[type="text"], input[type="email"], input[type="tel"], select {
+        width: 100%; background: var(--surface-2); border: 1.5px solid var(--line);
+        border-radius: 10px; padding: 11px 13px; min-height: 46px;
+      }
+      textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+      textarea:focus, input:focus, select:focus { border-color: var(--brand); outline: none; background: var(--surface); }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+      .field { margin-bottom: 14px; }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border-radius: 10px; border: 1.5px solid transparent;
+        padding: 11px 18px; min-height: 46px; font-weight: 700; font-size: 0.97rem;
+        background: var(--surface-2); color: var(--ink); border-color: var(--line);
+        text-decoration: none; transition: transform 0.08s ease, background 0.15s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn.primary { color: #08130d; } }
+      .btn.primary:hover { background: var(--brand-strong); }
+      .btn.accent { background: var(--accent); border-color: var(--accent); color: #23180a; }
+      .btn.ghost { background: transparent; }
+      .btn.small { min-height: 38px; padding: 7px 13px; font-size: 0.88rem; }
+      .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+      /* Tabs */
+      .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+      .tab {
+        border: 1.5px solid var(--line); background: var(--surface-2); color: var(--ink-2);
+        border-radius: 999px; padding: 9px 16px; min-height: 42px; font-weight: 700; font-size: 0.92rem;
+      }
+      .tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+      /* Job cards */
+      .job-card { border: 1.5px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 14px; background: var(--surface-2); }
+      .job-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+      .job-card-head strong { font-size: 0.95rem; }
+      .icon-btn {
+        border: 1px solid var(--line); background: var(--surface); border-radius: 8px;
+        min-width: 38px; min-height: 38px; display: grid; place-items: center; color: var(--danger);
+        font-weight: 700; padding: 4px 10px; font-size: 0.85rem;
+      }
+
+      /* Photo */
+      .photo-flex { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+      .photo-stage {
+        width: 220px; height: 220px; border-radius: 12px; overflow: hidden; flex: none;
+        background: var(--bg-soft); border: 1.5px dashed var(--line); position: relative;
+      }
+      .photo-stage canvas { width: 100%; height: 100%; display: block; }
+      .photo-empty {
+        position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+        color: var(--ink-3); font-size: 0.88rem; padding: 16px;
+      }
+      .photo-controls { flex: 1 1 260px; min-width: 240px; }
+      input[type="range"] { width: 100%; min-height: 36px; accent-color: var(--brand); }
+      input[type="file"] { width: 100%; min-height: 46px; padding: 9px; background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 10px; }
+      .checkline { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; cursor: pointer; }
+      .checkline input { width: 22px; height: 22px; accent-color: var(--brand); flex: none; }
+
+      /* Score */
+      .score-flex { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+      .gauge { position: relative; width: 168px; height: 168px; flex: none; }
+      .gauge svg { transform: rotate(-90deg); }
+      .gauge .track { stroke: var(--bg-soft); }
+      .gauge .value { stroke: var(--brand); transition: stroke-dashoffset 0.7s ease; }
+      .gauge-center {
+        position: absolute; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; text-align: center;
+      }
+      .gauge-num { font-size: 2.9rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1; font-family: "IBM Plex Mono", monospace; }
+      .gauge-lab { font-size: 0.8rem; color: var(--ink-3); font-weight: 600; margin-top: 4px; }
+      .score-detail { flex: 1 1 300px; min-width: 260px; }
+      .bar-row { margin-bottom: 12px; }
+      .bar-row .bar-head { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 700; margin-bottom: 5px; }
+      .bar-row .bar-head span:last-child { font-family: "IBM Plex Mono", monospace; color: var(--ink-2); }
+      .bar { height: 10px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; }
+      .bar i { display: block; height: 100%; background: var(--brand); border-radius: 999px; transition: width 0.6s ease; }
+      .verdict { font-weight: 700; font-size: 1.02rem; margin: 4px 0 2px; }
+      .verdict-sub { color: var(--ink-2); font-size: 0.93rem; margin: 0; }
+
+      .kw-block { margin-top: 20px; }
+      .kw-block h3 { font-size: 1rem; margin: 0 0 4px; font-weight: 800; }
+      .kw-block p { margin: 0 0 10px; color: var(--ink-2); font-size: 0.9rem; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.83rem;
+        border-radius: 999px; padding: 7px 12px; border: 1.5px solid var(--line);
+        background: var(--surface-2); display: inline-flex; align-items: center; gap: 7px; min-height: 36px;
+      }
+      .chip.hit { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-strong); font-weight: 600; }
+      @media (prefers-color-scheme: dark) { .chip.hit { color: var(--brand-strong); } }
+      .chip.miss { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+      .chip button {
+        border: none; background: var(--danger); color: #fff; border-radius: 999px;
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 0.78rem;
+        padding: 4px 10px; min-height: 28px; cursor: pointer;
+      }
+      .checks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; }
+      .checks li { display: flex; gap: 9px; align-items: flex-start; font-size: 0.92rem; color: var(--ink-2); }
+      .checks .st { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 0.75rem; font-weight: 900; margin-top: 1px; }
+      .checks .st.ok { background: var(--brand-soft); color: var(--brand-strong); }
+      .checks .st.no { background: var(--danger-soft); color: var(--danger); }
+
+      /* CV preview */
+      .preview-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+      .cv-sheet {
+        background: #ffffff; color: #1c1c1c; border: 1px solid var(--line); border-radius: 8px;
+        padding: 30px 32px; max-width: 780px; margin: 0 auto; box-shadow: var(--shadow);
+        font-size: 0.94rem; line-height: 1.5;
+      }
+      @media (prefers-color-scheme: dark) { .cv-sheet { background: #fdfdfa; } }
+      .cv-sheet h3 { font-size: 1.45rem; margin: 0; letter-spacing: -0.01em; color: #12211b; }
+      .cv-sheet .cv-role { color: #0b6b4f; font-weight: 700; margin: 2px 0 4px; font-size: 1.02rem; }
+      .cv-sheet .cv-contact { color: #555; font-size: 0.86rem; margin-bottom: 12px; }
+      .cv-sheet h4 {
+        font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.09em; color: #0b6b4f;
+        border-bottom: 2px solid #0b6b4f; padding-bottom: 3px; margin: 16px 0 8px;
+      }
+      .cv-sheet p { margin: 0 0 6px; }
+      .cv-sheet ul { margin: 0 0 6px; padding-left: 18px; }
+      .cv-sheet .cv-job-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      .cv-sheet .cv-job-head strong { color: #1c1c1c; }
+      .cv-sheet .cv-period { color: #666; font-size: 0.86rem; white-space: nowrap; }
+      .cv-flex { display: flex; gap: 20px; }
+      .cv-photo { width: 118px; height: 118px; border-radius: 10px; object-fit: cover; flex: none; border: 1px solid #ddd; }
+      .cv-brand { margin-top: 18px; padding-top: 10px; border-top: 1px solid #e3e3e3; color: #8a8a8a; font-size: 0.78rem; text-align: center; }
+      .cv-ats {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.84rem; white-space: pre-wrap; word-break: break-word;
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 20px;
+        max-height: 480px; overflow: auto; color: var(--ink);
+      }
+      .empty-note { color: var(--ink-3); text-align: center; padding: 26px 10px; font-size: 0.95rem; }
+
+      /* Premium */
+      .premium {
+        border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
+        background: var(--ink); color: var(--bg); box-shadow: var(--shadow);
+      }
+      .premium h2 { margin: 0 0 6px; font-size: 1.4rem; font-weight: 800; letter-spacing: -0.015em; }
+      .premium .price { font-family: "IBM Plex Mono", monospace; font-size: 2rem; font-weight: 600; }
+      .premium .price small { font-size: 0.95rem; opacity: 0.75; font-family: "Archivo", sans-serif; }
+      .premium ul { margin: 12px 0; padding-left: 20px; }
+      .premium li { margin-bottom: 5px; }
+      .premium .free-note { opacity: 0.8; font-size: 0.92rem; }
+      .premium .btn { margin-top: 8px; }
+
+      /* Info / deploy */
+      .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+      .info-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+      .info-card h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 800; }
+      .info-card p { margin: 0; color: var(--ink-2); font-size: 0.92rem; }
+      details.deploy {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 6px 22px; margin-bottom: 20px;
+      }
+      details.deploy summary { font-weight: 800; padding: 14px 0; cursor: pointer; min-height: 48px; display: flex; align-items: center; }
+      details.deploy ol { margin: 0 0 16px; padding-left: 22px; color: var(--ink-2); }
+      details.deploy li { margin-bottom: 7px; }
+      details.deploy code { font-family: "IBM Plex Mono", monospace; font-size: 0.85em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+      footer { padding: 8px 0 42px; color: var(--ink-3); font-size: 0.88rem; }
+      footer p { max-width: 68ch; }
+
+      .toast {
+        position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
+        background: var(--ink); color: var(--bg); padding: 12px 20px; border-radius: 999px;
+        font-weight: 700; font-size: 0.92rem; opacity: 0; pointer-events: none; transition: all 0.25s ease;
+        box-shadow: var(--shadow); z-index: 50; max-width: calc(100vw - 32px); text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      @media (max-width: 720px) {
+        .grid2, .grid3, .checks, .info-grid { grid-template-columns: 1fr; }
+        .step { padding: 18px 16px; }
+        .hero-price { margin-left: 0; }
+        .cv-sheet { padding: 22px 18px; }
+        .cv-flex { flex-direction: column; }
+        .gauge { margin: 0 auto; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .gauge .value, .bar i, .btn, .toast { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <div class="hero-top">
+          <span class="logo">
+            <span class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+            </span>
+            CV Que Sí Pasa
+          </span>
+          <span class="hero-price">Básico gratis · Premium $149 MXN pago único</span>
+        </div>
+        <h1>Tu CV, con las palabras <span class="hl">que la vacante pide</span>.</h1>
+        <p class="lede">Pega la vacante que quieres, arma o pega tu CV y descubre en menos de un minuto qué palabras clave te faltan para pasar el primer filtro: el robot que lee tu CV antes que una persona.</p>
+        <ul class="hero-steps">
+          <li><span class="n">1</span> Pega la vacante</li>
+          <li><span class="n">2</span> Arma tu CV</li>
+          <li><span class="n">3</span> Ajusta tu foto</li>
+          <li><span class="n">4</span> Ve tu puntaje y descarga</li>
+        </ul>
+        <p class="hero-note">Sin registro y sin subir tus datos a ningún servidor: todo el análisis ocurre en tu navegador. El puntaje es una estimación de coincidencia con la vacante, no una garantía de contratación.</p>
+      </div>
+    </header>
+
+    <main class="wrap">
+
+      <!-- PASO 1: VACANTE -->
+      <section class="step" id="paso-vacante">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <div>
+            <h2>Pega la vacante</h2>
+            <p>Copia el texto completo de la vacante de OCC, Computrabajo, Indeed o LinkedIn. De ahí salen las palabras clave de tu puntaje.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <label class="flabel" for="vacante">Texto de la vacante</label>
+          <textarea id="vacante" rows="8" placeholder="Pega aquí la vacante completa: descripción del puesto, responsabilidades y requisitos…"></textarea>
+          <div class="btn-row">
+            <button class="btn small" type="button" id="btn-ejemplo-vacante">Cargar una vacante de ejemplo</button>
+            <button class="btn small ghost" type="button" id="btn-limpiar-vacante">Limpiar</button>
+          </div>
+          <p class="hint">¿Aún no tienes una vacante? Puedes saltar este paso: el análisis revisará el formato de tu CV y el puntaje de palabras clave quedará en pausa.</p>
+        </div>
+      </section>
+
+      <!-- PASO 2: CV -->
+      <section class="step" id="paso-cv">
+        <div class="step-head">
+          <span class="step-num">2</span>
+          <div>
+            <h2>Arma tu CV</h2>
+            <p>Llénalo con el formulario o pega el texto de tu CV actual. El resultado es un CV de una sola columna, sin tablas ni gráficos: el formato que los sistemas ATS leen sin errores.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="tabs" role="tablist" aria-label="Modo de captura del CV">
+            <button class="tab" type="button" role="tab" id="tab-form" aria-selected="true">Con el formulario</button>
+            <button class="tab" type="button" role="tab" id="tab-paste" aria-selected="false">Ya tengo mi CV (pegar texto)</button>
+          </div>
+
+          <div id="panel-form">
+            <div class="grid2">
+              <div class="field">
+                <label class="flabel" for="f-nombre">Nombre completo *</label>
+                <input type="text" id="f-nombre" autocomplete="name" placeholder="Ej. María Fernanda López" />
+              </div>
+              <div class="field">
+                <label class="flabel" for="f-puesto">Puesto que buscas *</label>
+                <input type="text" id="f-puesto" placeholder="Ej. Ejecutiva de ventas" />
+              </div>
+            </div>
+            <div class="grid3">
+              <div class="field">
+                <label class="flabel" for="f-email">Correo *</label>
+                <input type="email" id="f-email" autocomplete="email" placeholder="tunombre@correo.com" />
+              </div>
+              <div class="field">
+                <label class="flabel" for="f-tel">Teléfono / WhatsApp *</label>
+                <input type="tel" id="f-tel" autocomplete="tel" placeholder="444 000 0000" />
+              </div>
+              <div class="field">
+                <label class="flabel" for="f-ciudad">Ciudad</label>
+                <input type="text" id="f-ciudad" placeholder="Ej. San Luis Potosí, SLP" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="flabel" for="f-resumen">Resumen profesional</label>
+              <textarea id="f-resumen" rows="3" placeholder="2 o 3 líneas: tu experiencia, tu fuerte y un logro con número. Ej. “Vendedora con 4 años en retail. Superé la meta trimestral 6 veces seguidas y mantuve una cartera de 80 clientes activos.”"></textarea>
+            </div>
+
+            <div id="jobs"></div>
+            <button class="btn small" type="button" id="btn-add-job">+ Agregar experiencia</button>
+
+            <div class="grid3" style="margin-top:18px;">
+              <div class="field">
+                <label class="flabel" for="f-edu-titulo">Estudios (título)</label>
+                <input type="text" id="f-edu-titulo" placeholder="Ej. Lic. en Administración" />
+              </div>
+              <div class="field">
+                <label class="flabel" for="f-edu-escuela">Escuela</label>
+                <input type="text" id="f-edu-escuela" placeholder="Ej. UASLP" />
+              </div>
+              <div class="field">
+                <label class="flabel" for="f-edu-periodo">Periodo</label>
+                <input type="text" id="f-edu-periodo" placeholder="Ej. 2016 – 2020" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="flabel" for="f-cursos">Cursos y certificaciones (uno por línea)</label>
+              <textarea id="f-cursos" rows="2" placeholder="Ej. Certificación en ventas consultivas, 2024"></textarea>
+            </div>
+            <div class="field">
+              <label class="flabel" for="f-habilidades">Habilidades (separadas por coma) *</label>
+              <textarea id="f-habilidades" rows="2" placeholder="Ej. ventas, prospección, negociación, CRM, Excel, atención al cliente"></textarea>
+              <p class="hint">Aquí caen las palabras clave que agregues desde el análisis del paso 4.</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn small" type="button" id="btn-ejemplo-cv">Llenar con datos de ejemplo</button>
+            </div>
+          </div>
+
+          <div id="panel-paste" hidden>
+            <label class="flabel" for="cv-libre">Texto de tu CV actual</label>
+            <textarea id="cv-libre" rows="14" placeholder="Pega aquí todo el texto de tu CV. Se analizará tal cual y podrás descargarlo en formato limpio de una columna."></textarea>
+            <p class="hint">En este modo el CV descargable conserva tu texto, ordenado en una sola columna. Para la versión visual con foto usa el formulario.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PASO 3: FOTO -->
+      <section class="step" id="paso-foto">
+        <div class="step-head">
+          <span class="step-num">3</span>
+          <div>
+            <h2>Ajusta tu foto</h2>
+            <p>Sube una selfie con buena luz y fondo simple. Aquí la recortas en cuadrado y le das un ajuste de luz y color. La versión ATS va sin foto (los robots la prefieren así); la foto va en la versión visual, para cuando una persona la pide.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="photo-flex">
+            <div class="photo-stage">
+              <canvas id="photo-canvas" width="600" height="600" aria-label="Vista previa de tu foto recortada"></canvas>
+              <div class="photo-empty" id="photo-empty">Tu foto aparecerá aquí.<br />JPG o PNG, de frente y con buena luz.</div>
+            </div>
+            <div class="photo-controls">
+              <div class="field">
+                <label class="flabel" for="photo-file">Elige tu foto</label>
+                <input type="file" id="photo-file" accept="image/*" />
+              </div>
+              <div class="field">
+                <label class="flabel" for="photo-zoom">Zoom</label>
+                <input type="range" id="photo-zoom" min="1" max="2.6" step="0.01" value="1" />
+              </div>
+              <div class="grid2">
+                <div class="field">
+                  <label class="flabel" for="photo-x">Mover ↔</label>
+                  <input type="range" id="photo-x" min="-100" max="100" step="1" value="0" />
+                </div>
+                <div class="field">
+                  <label class="flabel" for="photo-y">Mover ↕</label>
+                  <input type="range" id="photo-y" min="-100" max="100" step="1" value="0" />
+                </div>
+              </div>
+              <label class="checkline">
+                <input type="checkbox" id="photo-include" checked />
+                Incluir la foto en la versión visual del CV
+              </label>
+              <div class="btn-row">
+                <button class="btn small" type="button" id="btn-download-photo" disabled>Descargar foto recortada</button>
+              </div>
+              <p class="hint">Tu foto no sale de tu dispositivo: el recorte se hace en tu navegador.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PASO 4: RESULTADO -->
+      <section class="step" id="paso-resultado">
+        <div class="step-head">
+          <span class="step-num">4</span>
+          <div>
+            <h2>Tu puntaje y tu CV listo</h2>
+            <p>El puntaje combina dos cosas: qué tanto coincide tu CV con las palabras clave de la vacante (70%) y si el formato pasa las revisiones básicas de un ATS (30%).</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="btn-row" style="margin-top:0;">
+            <button class="btn primary" type="button" id="btn-analyze">Analizar mi CV</button>
+            <button class="btn" type="button" id="btn-share" disabled>Compartir mi puntaje por WhatsApp</button>
+          </div>
+
+          <div id="result-empty" class="empty-note">Todavía no hay análisis. Llena el paso 2 y pulsa «Analizar mi CV».</div>
+
+          <div id="result" hidden>
+            <div class="score-flex" style="margin-top:20px;">
+              <div class="gauge" role="img" aria-label="Puntaje ATS estimado">
+                <svg width="168" height="168" viewBox="0 0 168 168">
+                  <circle class="track" cx="84" cy="84" r="72" fill="none" stroke-width="14" />
+                  <circle class="value" id="gauge-value" cx="84" cy="84" r="72" fill="none" stroke-width="14" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4" />
+                </svg>
+                <div class="gauge-center">
+                  <span class="gauge-num" id="score-num">0</span>
+                  <span class="gauge-lab">de 100 · estimación ATS</span>
+                </div>
+              </div>
+              <div class="score-detail">
+                <p class="verdict" id="verdict"></p>
+                <p class="verdict-sub" id="verdict-sub"></p>
+                <div style="height:14px"></div>
+                <div class="bar-row">
+                  <div class="bar-head"><span>Palabras clave de la vacante</span><span id="kw-score-lab">—</span></div>
+                  <div class="bar"><i id="kw-bar" style="width:0%"></i></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-head"><span>Formato y datos completos</span><span id="fmt-score-lab">—</span></div>
+                  <div class="bar"><i id="fmt-bar" style="width:0%"></i></div>
+                </div>
+                <ul class="checks" id="checks"></ul>
+              </div>
+            </div>
+
+            <div class="kw-block" id="kw-miss-block" hidden>
+              <h3>Palabras que la vacante pide y tu CV no trae</h3>
+              <p>Si de verdad las tienes, agrégalas con el botón + y vuelve a analizar. No agregues lo que no sabes hacer: en la entrevista se nota.</p>
+              <div class="chips" id="kw-miss"></div>
+            </div>
+            <div class="kw-block" id="kw-hit-block" hidden>
+              <h3>Palabras que ya coinciden</h3>
+              <div class="chips" id="kw-hit"></div>
+            </div>
+
+            <div class="kw-block">
+              <h3>Tu CV, listo para descargar</h3>
+              <p>Versión ATS: texto plano de una columna, la que se pega o se sube a los portales. Versión visual: con tu foto y diseño, en un archivo listo para abrir e imprimir a PDF, para enviar por WhatsApp o entregar en persona.</p>
+              <div class="preview-tabs" role="tablist" aria-label="Vista previa del CV">
+                <button class="tab" type="button" role="tab" id="tab-visual" aria-selected="true">Versión visual</button>
+                <button class="tab" type="button" role="tab" id="tab-ats" aria-selected="false">Versión ATS (texto)</button>
+              </div>
+              <div id="cv-visual"></div>
+              <div id="cv-ats-wrap" hidden><div class="cv-ats" id="cv-ats"></div></div>
+              <div class="btn-row">
+                <button class="btn primary" type="button" id="btn-dl-ats">Descargar CV ATS</button>
+                <button class="btn" type="button" id="btn-dl-visual">Descargar versión visual</button>
+                <button class="btn" type="button" id="btn-copy">Copiar texto del CV</button>
+              </div>
+            </div>
+
+            <div class="kw-block">
+              <h3>Carta de presentación corta</h3>
+              <p>Generada con tu puesto, tu ciudad y las palabras clave que sí coinciden con la vacante. Revísala y personaliza una frase antes de enviarla.</p>
+              <div class="cv-ats" id="carta" style="max-height:300px;"></div>
+              <div class="btn-row">
+                <button class="btn" type="button" id="btn-carta">Generar carta</button>
+                <button class="btn" type="button" id="btn-copy-carta" disabled>Copiar carta</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PREMIUM -->
+      <section class="premium">
+        <h2>Paquete premium</h2>
+        <p class="price">$149 MXN <small>pago único · sin suscripción</small></p>
+        <ul>
+          <li>Tu CV y tu carta <strong>sin la marca</strong> «Hecho con CV Que Sí Pasa».</li>
+          <li>Foto en alta resolución, lista para LinkedIn y portales.</li>
+          <li>Adaptaciones ilimitadas a otras vacantes durante 30 días.</li>
+          <li>Pago en México: tarjeta, SPEI u OXXO.</li>
+        </ul>
+        <p class="free-note">Lo básico es y seguirá siendo gratis: el análisis, el puntaje y la descarga con marca. El premium quita la marca y libera la foto en alta resolución.</p>
+        <a class="btn accent" href="mailto:renegarzagarza2@gmail.com?subject=Quiero%20el%20paquete%20premium%20de%20CV%20Que%20S%C3%AD%20Pasa%20(%24149%20MXN)&amp;body=Hola%2C%20quiero%20el%20paquete%20premium%20de%20CV%20Que%20S%C3%AD%20Pasa.%20%C2%BFC%C3%B3mo%20hago%20el%20pago%20por%20SPEI%2C%20OXXO%20o%20tarjeta%3F">Quiero el premium — pedir link de pago</a>
+      </section>
+
+      <!-- INFO -->
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>¿Qué es el filtro ATS?</h3>
+          <p>La mayoría de las empresas medianas y grandes recibe tu CV primero en un software (ATS) que busca las palabras de la vacante. Si tu CV no las trae con las mismas palabras, puede quedar fuera antes de que una persona lo vea.</p>
+        </div>
+        <div class="info-card">
+          <h3>Por qué una sola columna</h3>
+          <p>Las plantillas con dos columnas, tablas, íconos y gráficos se ven bonitas, pero muchos ATS las leen desordenadas o pierden texto. Una columna, títulos claros y texto seleccionable: eso es lo que esta herramienta genera.</p>
+        </div>
+        <div class="info-card">
+          <h3>Tus datos se quedan contigo</h3>
+          <p>Esta página no tiene servidor ni base de datos: tu CV y tu foto se procesan en tu navegador y nada se guarda al cerrar la pestaña. Por eso tampoco necesitas crear una cuenta.</p>
+        </div>
+      </div>
+
+      <!-- DEPLOY -->
+      <details class="deploy">
+        <summary>Para el fundador: cómo desplegar este MVP en GitHub Pages</summary>
+        <ol>
+          <li>Guarda esta página como <code>index.html</code> (es un solo archivo: estilos y lógica van dentro; no necesita nada más).</li>
+          <li>Crea un repositorio público en GitHub llamado <code>cv-que-si-pasa</code> y sube el archivo a la raíz.</li>
+          <li>En el repositorio: <code>Settings → Pages → Source: Deploy from a branch</code>, rama <code>main</code>, carpeta <code>/ (root)</code>, y pulsa Save.</li>
+          <li>En 1 o 2 minutos el sitio queda en <code>https://tuusuario.github.io/cv-que-si-pasa/</code>. Cada cambio que subas se publica solo.</li>
+          <li>Opcional: compra el dominio <code>cvquesipasa.mx</code> y apúntalo con un registro CNAME desde Settings → Pages.</li>
+          <li>Cuando tengas tu link de pago de Stripe o Mercado Pago, sustituye el botón de correo del paquete premium por ese link: es el único cambio que el cobro necesita.</li>
+        </ol>
+      </details>
+
+      <footer>
+        <p><strong>CV Que Sí Pasa</strong> · Un proyecto de RH Empleos — «Aprende · Aplica · Consigue ese Trabajo». El puntaje es una estimación de coincidencia entre tu CV y el texto de la vacante; ningún análisis automático garantiza pasar un filtro ni conseguir una entrevista. Revisa siempre tu CV antes de enviarlo.</p>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      "use strict";
+      var $ = function (id) { return document.getElementById(id); };
+
+      /* ---------- Utilidades ---------- */
+      function norm(s) {
+        return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+      }
+      function esc(s) {
+        return (s || "").replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      var toastTimer = null;
+      function toast(msg) {
+        var t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+      }
+      function download(name, content, type) {
+        var blob = new Blob([content], { type: type || "text/html;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      }
+      function copyText(text, okMsg) {
+        function done() { toast(okMsg); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+        } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { toast("No se pudo copiar; selecciona el texto a mano."); }
+          document.body.removeChild(ta);
+        }
+      }
+
+      /* ---------- Paso 1: vacante de ejemplo ---------- */
+      var VACANTE_EJEMPLO = [
+        "EJECUTIVO DE VENTAS — Comercializadora del Centro, San Luis Potosí",
+        "",
+        "Descripción del puesto:",
+        "Buscamos un ejecutivo de ventas para desarrollar cartera de clientes en la zona industrial y el comercio local. Será responsable de la prospección de clientes nuevos, la negociación de precios y condiciones, el seguimiento de cotizaciones y el cierre de ventas, así como de la cobranza y la atención postventa.",
+        "",
+        "Responsabilidades:",
+        "- Prospección y captación de clientes nuevos (campo y telefónica)",
+        "- Elaboración de cotizaciones y seguimiento hasta el cierre",
+        "- Negociación comercial y manejo de objeciones",
+        "- Registro de actividades y pipeline en CRM",
+        "- Cumplimiento de metas mensuales de ventas",
+        "- Cobranza y seguimiento de cartera vencida",
+        "- Reportes semanales en Excel",
+        "",
+        "Requisitos:",
+        "- Experiencia mínima de 2 años en ventas (deseable en distribución o mayoreo)",
+        "- Manejo de CRM y paquetería Office (Excel intermedio)",
+        "- Habilidades de negociación, comunicación y orientación a resultados",
+        "- Licencia de conducir vigente y disponibilidad para viajar en la zona",
+        "- Bachillerato concluido (deseable licenciatura trunca o concluida)",
+        "",
+        "Ofrecemos: sueldo base + comisiones, prestaciones de ley, capacitación y viáticos."
+      ].join("\n");
+
+      $("btn-ejemplo-vacante").addEventListener("click", function () {
+        $("vacante").value = VACANTE_EJEMPLO;
+        toast("Vacante de ejemplo cargada. Ahora analiza un CV contra ella.");
+      });
+      $("btn-limpiar-vacante").addEventListener("click", function () { $("vacante").value = ""; });
+
+      /* ---------- Paso 2: modo formulario / pegar ---------- */
+      var mode = "form";
+      function setMode(m) {
+        mode = m;
+        $("tab-form").setAttribute("aria-selected", m === "form" ? "true" : "false");
+        $("tab-paste").setAttribute("aria-selected", m === "paste" ? "true" : "false");
+        $("panel-form").hidden = m !== "form";
+        $("panel-paste").hidden = m !== "paste";
+      }
+      $("tab-form").addEventListener("click", function () { setMode("form"); });
+      $("tab-paste").addEventListener("click", function () { setMode("paste"); });
+
+      /* ---------- Experiencias dinámicas ---------- */
+      var jobCount = 0;
+      function addJob(data) {
+        data = data || {};
+        jobCount++;
+        var card = document.createElement("div");
+        card.className = "job-card";
+        card.innerHTML =
+          '<div class="job-card-head"><strong>Experiencia</strong>' +
+          '<button class="icon-btn" type="button" data-remove>Quitar</button></div>' +
+          '<div class="grid3">' +
+            '<div class="field"><label class="flabel">Puesto</label><input type="text" data-j="puesto" placeholder="Ej. Ejecutiva de ventas"></div>' +
+            '<div class="field"><label class="flabel">Empresa</label><input type="text" data-j="empresa" placeholder="Ej. Comercializadora del Centro"></div>' +
+            '<div class="field"><label class="flabel">Periodo</label><input type="text" data-j="periodo" placeholder="Ej. 2022 – actualidad"></div>' +
+          '</div>' +
+          '<div class="field" style="margin-bottom:0;"><label class="flabel">Logros y funciones (uno por línea, con números si puedes)</label>' +
+          '<textarea data-j="logros" rows="3" placeholder="Ej. Superé la meta de ventas 6 trimestres seguidos&#10;Capté 40 clientes nuevos en un año"></textarea></div>';
+        card.querySelector("[data-remove]").addEventListener("click", function () {
+          card.parentNode.removeChild(card);
+        });
+        if (data.puesto) card.querySelector('[data-j="puesto"]').value = data.puesto;
+        if (data.empresa) card.querySelector('[data-j="empresa"]').value = data.empresa;
+        if (data.periodo) card.querySelector('[data-j="periodo"]').value = data.periodo;
+        if (data.logros) card.querySelector('[data-j="logros"]').value = data.logros;
+        $("jobs").appendChild(card);
+      }
+      $("btn-add-job").addEventListener("click", function () { addJob(); });
+      addJob();
+
+      function readJobs() {
+        var out = [];
+        var cards = $("jobs").querySelectorAll(".job-card");
+        for (var i = 0; i < cards.length; i++) {
+          var c = cards[i];
+          var j = {
+            puesto: c.querySelector('[data-j="puesto"]').value.trim(),
+            empresa: c.querySelector('[data-j="empresa"]').value.trim(),
+            periodo: c.querySelector('[data-j="periodo"]').value.trim(),
+            logros: c.querySelector('[data-j="logros"]').value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean)
+          };
+          if (j.puesto || j.empresa || j.logros.length) out.push(j);
+        }
+        return out;
+      }
+
+      $("btn-ejemplo-cv").addEventListener("click", function () {
+        $("f-nombre").value = "Alejandro Torres Ramírez";
+        $("f-puesto").value = "Ejecutivo de ventas";
+        $("f-email").value = "alejandro.torres@correo.com";
+        $("f-tel").value = "444 123 4567";
+        $("f-ciudad").value = "San Luis Potosí, SLP";
+        $("f-resumen").value = "Ejecutivo de ventas con 4 años de experiencia en distribución y mayoreo. Especialista en prospección y captación de clientes nuevos, negociación comercial y seguimiento de cotizaciones hasta el cierre. Manejo de CRM y Excel intermedio.";
+        $("jobs").innerHTML = "";
+        addJob({
+          puesto: "Ejecutivo de ventas", empresa: "Distribuidora Andares", periodo: "2022 – actualidad",
+          logros: "Superé la meta mensual de ventas durante 8 meses consecutivos\nCapté 45 clientes nuevos en 2023 mediante prospección en campo\nReduje la cartera vencida 20% con seguimiento semanal de cobranza\nRegistré pipeline y actividades diarias en CRM"
+        });
+        addJob({
+          puesto: "Asesor comercial", empresa: "Papelera del Bajío", periodo: "2020 – 2022",
+          logros: "Atendí una cartera de 60 clientes de comercio local\nElaboré cotizaciones y di seguimiento hasta el cierre de la venta\nApoyé en inventarios y reportes de ventas en Excel"
+        });
+        $("f-edu-titulo").value = "Licenciatura en Administración (trunca)";
+        $("f-edu-escuela").value = "Universidad Autónoma de San Luis Potosí";
+        $("f-edu-periodo").value = "2016 – 2019";
+        $("f-cursos").value = "Ventas consultivas y negociación, 2023\nExcel intermedio, 2022";
+        $("f-habilidades").value = "ventas, prospección, negociación, cotizaciones, atención al cliente, Excel, trabajo por metas, licencia de conducir";
+        toast("Datos de ejemplo cargados. Pulsa «Analizar mi CV».");
+        $("paso-resultado").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      /* ---------- Construir el modelo del CV ---------- */
+      function cvModel() {
+        if (mode === "paste") {
+          return { libre: $("cv-libre").value.trim() };
+        }
+        var hab = $("f-habilidades").value.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+        return {
+          nombre: $("f-nombre").value.trim(),
+          puesto: $("f-puesto").value.trim(),
+          email: $("f-email").value.trim(),
+          tel: $("f-tel").value.trim(),
+          ciudad: $("f-ciudad").value.trim(),
+          resumen: $("f-resumen").value.trim(),
+          jobs: readJobs(),
+          edu: {
+            titulo: $("f-edu-titulo").value.trim(),
+            escuela: $("f-edu-escuela").value.trim(),
+            periodo: $("f-edu-periodo").value.trim()
+          },
+          cursos: $("f-cursos").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean),
+          habilidades: hab
+        };
+      }
+
+      function cvPlainText(m) {
+        if (m.libre !== undefined) return m.libre;
+        var L = [];
+        L.push((m.nombre || "SIN NOMBRE").toUpperCase());
+        if (m.puesto) L.push(m.puesto);
+        var contact = [m.email, m.tel, m.ciudad].filter(Boolean).join(" | ");
+        if (contact) L.push(contact);
+        if (m.resumen) { L.push(""); L.push("RESUMEN"); L.push(m.resumen); }
+        if (m.jobs.length) {
+          L.push(""); L.push("EXPERIENCIA");
+          m.jobs.forEach(function (j) {
+            L.push("");
+            L.push([j.puesto, j.empresa].filter(Boolean).join(" — ") + (j.periodo ? "  (" + j.periodo + ")" : ""));
+            j.logros.forEach(function (x) { L.push("- " + x); });
+          });
+        }
+        if (m.edu.titulo || m.edu.escuela) {
+          L.push(""); L.push("EDUCACIÓN");
+          L.push([m.edu.titulo, m.edu.escuela].filter(Boolean).join(" — ") + (m.edu.periodo ? "  (" + m.edu.periodo + ")" : ""));
+        }
+        if (m.cursos.length) {
+          L.push(""); L.push("CURSOS Y CERTIFICACIONES");
+          m.cursos.forEach(function (x) { L.push("- " + x); });
+        }
+        if (m.habilidades.length) {
+          L.push(""); L.push("HABILIDADES");
+          L.push(m.habilidades.join(", "));
+        }
+        return L.join("\n");
+      }
+
+      /* ---------- Paso 3: foto ---------- */
+      var photoImg = null;
+      function drawPhoto() {
+        var cv = $("photo-canvas"), ctx = cv.getContext("2d");
+        ctx.clearRect(0, 0, 600, 600);
+        if (!photoImg) return;
+        var zoom = parseFloat($("photo-zoom").value);
+        var ox = parseFloat($("photo-x").value) / 100;
+        var oy = parseFloat($("photo-y").value) / 100;
+        var base = Math.max(600 / photoImg.width, 600 / photoImg.height);
+        var scale = base * zoom;
+        var w = photoImg.width * scale, h = photoImg.height * scale;
+        var maxOffX = Math.max(0, (w - 600) / 2), maxOffY = Math.max(0, (h - 600) / 2);
+        var x = (600 - w) / 2 + ox * maxOffX;
+        var y = (600 - h) / 2 + oy * maxOffY;
+        ctx.filter = "brightness(1.05) contrast(1.06) saturate(1.08)";
+        ctx.drawImage(photoImg, x, y, w, h);
+        ctx.filter = "none";
+      }
+      $("photo-file").addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () {
+          photoImg = img;
+          $("photo-empty").style.display = "none";
+          $("photo-zoom").value = 1; $("photo-x").value = 0; $("photo-y").value = 0;
+          drawPhoto();
+          $("btn-download-photo").disabled = false;
+        };
+        img.onerror = function () { toast("No se pudo leer esa imagen. Prueba con otro archivo."); };
+        img.src = url;
+      });
+      ["photo-zoom", "photo-x", "photo-y"].forEach(function (id) {
+        $(id).addEventListener("input", drawPhoto);
+      });
+      $("btn-download-photo").addEventListener("click", function () {
+        if (!photoImg) return;
+        $("photo-canvas").toBlob(function (blob) {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url; a.download = "mi-foto-cv.png";
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+          toast("Foto descargada.");
+        }, "image/png");
+      });
+      function photoDataURL() {
+        if (!photoImg || !$("photo-include").checked) return "";
+        try { return $("photo-canvas").toDataURL("image/png"); } catch (e) { return ""; }
+      }
+
+      /* ---------- Análisis ATS ---------- */
+      var STOP = {};
+      ("de,la,el,en,y,a,los,del,las,un,una,con,por,para,que,su,sus,al,es,se,lo,como,mas,más,entre,sobre,desde,hasta,cuando,tambien,también,ser,son,esta,este,esto,estos,estas,nuestro,nuestra,nuestros,empresa,anos,años,trabajo,equipo,clientes,cliente,area,área,puesto,funciones,responsabilidades,requisitos,ofrecemos,horario,lunes,vienes,sabado,sábado,domingo,sueldo,prestaciones,ley,enviar,postularse,interesados,disponibilidad,inmediata,sexo,edad,estado,civil,forma,parte,gran,cuales,cual,donde,quien,quienes,tenga,tener,tiene,tienen,debera,deberá,debe,deben,realizar,realizara,realizará,apoyo,contar,uso,forma,manera,etc,tipo,traves,través,otros,otras,otro,otra,cada,menos,tanto,puede,pueden,dentro,fuera,alto,nivel,buen,buena,excelente,capacidad,habilidad,h habilidades,conocimiento,conocimientos").split(",").forEach(function (w) { STOP[norm(w)] = true; });
+      var SHORT_OK = { sap: 1, crm: 1, erp: 1, seo: 1, sql: 1, php: 1, css: 1, rh: 1, ti: 1, uv: 1 };
+
+      function extractKeywords(text) {
+        var freq = {}, display = {};
+        var words = norm(text).match(/[a-z0-9][a-z0-9+#./-]*/g) || [];
+        words.forEach(function (w) {
+          w = w.replace(/^[./-]+|[./-]+$/g, "");
+          if (!w) return;
+          if (w.length < 4 && !SHORT_OK[w]) return;
+          if (STOP[w]) return;
+          if (/^\d+$/.test(w)) return;
+          freq[w] = (freq[w] || 0) + 1;
+          if (!display[w]) {
+            var re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+            var m = text.match(new RegExp("[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9+#./-]*", "g")) || [];
+            for (var i = 0; i < m.length; i++) { if (norm(m[i]) === w) { display[w] = m[i]; break; } }
+            if (!display[w]) display[w] = w;
+          }
+        });
+        var list = Object.keys(freq).map(function (k) { return { key: k, word: display[k], n: freq[k] }; });
+        list.sort(function (a, b) { return b.n - a.n || b.key.length - a.key.length; });
+        return list.slice(0, 30);
+      }
+
+      var VERBS = ["logre", "logré", "aumente", "aumenté", "reduje", "implemente", "implementé", "coordine", "coordiné", "mejore", "mejoré", "desarrolle", "desarrollé", "vendi", "vendí", "atendi", "atendí", "organice", "organicé", "supere", "superé", "capte", "capté", "incremente", "incrementé", "disene", "diseñé", "lidere", "lideré", "capacite", "capacité", "negocie", "negocié", "cerre", "cerré"];
+
+      var lastResult = null;
+
+      function analyze() {
+        var m = cvModel();
+        var cvText = cvPlainText(m);
+        if (!cvText || cvText.length < 30) {
+          toast("Primero llena tu CV en el paso 2 (o pega su texto).");
+          $("paso-cv").scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        var cvNorm = " " + norm(cvText).replace(/[^a-z0-9+#]+/g, " ") + " ";
+        var vacText = $("vacante").value.trim();
+
+        /* Palabras clave */
+        var kwScore = null, hits = [], misses = [];
+        if (vacText.length > 40) {
+          var kws = extractKeywords(vacText);
+          kws.forEach(function (k) {
+            var needle = " " + k.key.replace(/[^a-z0-9+#]+/g, " ").trim() + " ";
+            if (cvNorm.indexOf(needle) >= 0 || cvNorm.indexOf(" " + k.key + " ") >= 0) hits.push(k); else misses.push(k);
+          });
+          kwScore = kws.length ? Math.round((hits.length / kws.length) * 100) : null;
+        }
+
+        /* Formato */
+        var words = cvText.split(/\s+/).filter(Boolean).length;
+        var verbHit = VERBS.some(function (v) { return cvNorm.indexOf(" " + v + " ") >= 0; });
+        var checks = [
+          { ok: /[^\s@]+@[^\s@]+\.[^\s@]{2,}/.test(cvText), label: "Correo electrónico visible" },
+          { ok: (cvText.replace(/\D/g, "").length >= 10), label: "Teléfono con al menos 10 dígitos" },
+          { ok: /experiencia|laboral|trayectoria/.test(norm(cvText)), label: "Sección de experiencia" },
+          { ok: /educaci|estudios|escolaridad|formaci/.test(norm(cvText)), label: "Sección de educación / estudios" },
+          { ok: /habilidad|competencia|conocimiento/.test(norm(cvText)), label: "Sección de habilidades" },
+          { ok: /resumen|perfil|objetivo/.test(norm(cvText)) || (m.resumen && m.resumen.length > 40), label: "Resumen o perfil profesional" },
+          { ok: words >= 120 && words <= 900, label: "Largo adecuado (" + words + " palabras; ideal 120–900)" },
+          { ok: verbHit, label: "Logros redactados con verbos de acción (logré, aumenté, capté…)" }
+        ];
+        var fmtPassed = checks.filter(function (c) { return c.ok; }).length;
+        var fmtScore = Math.round((fmtPassed / checks.length) * 100);
+
+        var total = kwScore === null ? fmtScore : Math.round(kwScore * 0.7 + fmtScore * 0.3);
+
+        lastResult = { model: m, text: cvText, total: total, kwScore: kwScore, fmtScore: fmtScore, hits: hits, misses: misses, checks: checks };
+
+        /* Pintar resultado */
+        $("result-empty").hidden = true;
+        $("result").hidden = false;
+        $("score-num").textContent = total;
+        var C = 452.4;
+        $("gauge-value").style.strokeDashoffset = String(C - (C * total) / 100);
+        $("gauge-value").style.stroke = total >= 75 ? "var(--brand)" : total >= 50 ? "var(--accent)" : "var(--danger)";
+
+        $("kw-bar").style.width = (kwScore === null ? 0 : kwScore) + "%";
+        $("kw-score-lab").textContent = kwScore === null ? "sin vacante" : kwScore + " / 100";
+        $("fmt-bar").style.width = fmtScore + "%";
+        $("fmt-score-lab").textContent = fmtScore + " / 100";
+
+        var v = $("verdict"), vs = $("verdict-sub");
+        if (total >= 80) { v.textContent = "Fuerte. Tu CV habla el idioma de esta vacante."; vs.textContent = "Revisa los últimos detalles y envíalo. Ningún puntaje garantiza pasar el filtro, pero este CV está bien alineado."; }
+        else if (total >= 60) { v.textContent = "Va por buen camino, con huecos claros."; vs.textContent = "Agrega las palabras que sí dominas de la lista de abajo y vuelve a analizar: es el ajuste que más sube el puntaje."; }
+        else if (total >= 40) { v.textContent = "Riesgo de quedar fuera en el primer filtro."; vs.textContent = "Tu experiencia puede ser buena, pero no está escrita con las palabras de la vacante. Ajusta habilidades y logros."; }
+        else { v.textContent = "Este CV y esta vacante casi no se parecen."; vs.textContent = "Reescribe el resumen y las habilidades pensando en esta vacante concreta, o busca una vacante más cercana a tu experiencia."; }
+        if (kwScore === null) { v.textContent = "Formato revisado. Falta la vacante para el puntaje completo."; vs.textContent = "Pega la vacante en el paso 1 y vuelve a analizar para medir la coincidencia de palabras clave."; }
+
+        var ch = $("checks");
+        ch.innerHTML = "";
+        checks.forEach(function (c) {
+          var li = document.createElement("li");
+          li.innerHTML = '<span class="st ' + (c.ok ? "ok" : "no") + '">' + (c.ok ? "✓" : "✕") + '</span><span>' + esc(c.label) + "</span>";
+          ch.appendChild(li);
+        });
+
+        var missBlock = $("kw-miss-block"), missWrap = $("kw-miss");
+        missWrap.innerHTML = "";
+        if (misses.length) {
+          missBlock.hidden = false;
+          misses.forEach(function (k) {
+            var chip = document.createElement("span");
+            chip.className = "chip miss";
+            chip.innerHTML = esc(k.word) + ' <button type="button">+ Agregar</button>';
+            chip.querySelector("button").addEventListener("click", function () { addKeyword(k.word, chip); });
+            missWrap.appendChild(chip);
+          });
+        } else { missBlock.hidden = true; }
+
+        var hitBlock = $("kw-hit-block"), hitWrap = $("kw-hit");
+        hitWrap.innerHTML = "";
+        if (hits.length) {
+          hitBlock.hidden = false;
+          hits.forEach(function (k) {
+            var chip = document.createElement("span");
+            chip.className = "chip hit";
+            chip.textContent = "✓ " + k.word;
+            hitWrap.appendChild(chip);
+          });
+        } else { hitBlock.hidden = true; }
+
+        renderPreviews();
+        $("btn-share").disabled = false;
+        $("carta").textContent = "Pulsa «Generar carta» para crearla con tus datos.";
+        $("btn-copy-carta").disabled = true;
+        $("paso-resultado").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function addKeyword(word, chip) {
+        if (mode === "paste") {
+          var ta = $("cv-libre");
+          ta.value = ta.value.replace(/\s+$/, "") + "\n" + word;
+        } else {
+          var h = $("f-habilidades");
+          var cur = h.value.trim();
+          h.value = cur ? cur.replace(/,\s*$/, "") + ", " + word : word;
+        }
+        chip.remove();
+        toast("«" + word + "» agregada. Volviendo a analizar…");
+        setTimeout(analyze, 350);
+      }
+      $("btn-analyze").addEventListener("click", analyze);
+
+      /* ---------- Vistas previas y descargas ---------- */
+      var previewMode = "visual";
+      function setPreview(p) {
+        previewMode = p;
+        $("tab-visual").setAttribute("aria-selected", p === "visual" ? "true" : "false");
+        $("tab-ats").setAttribute("aria-selected", p === "ats" ? "true" : "false");
+        $("cv-visual").hidden = p !== "visual";
+        $("cv-ats-wrap").hidden = p !== "ats";
+      }
+      $("tab-visual").addEventListener("click", function () { setPreview("visual"); });
+      $("tab-ats").addEventListener("click", function () { setPreview("ats"); });
+
+      function visualHTML(m, forDownload, photoURL) {
+        if (m.libre !== undefined) {
+          return '<div class="cv-sheet"><p style="white-space:pre-wrap;">' + esc(m.libre) + "</p>" +
+            '<p class="cv-brand">Hecho con CV Que Sí Pasa</p></div>';
+        }
+        var contact = [m.email, m.tel, m.ciudad].filter(Boolean).join(" · ");
+        var photo = photoURL ? '<img class="cv-photo" src="' + photoURL + '" alt="Foto de ' + esc(m.nombre || "la persona") + '">' : "";
+        var h = '<div class="cv-sheet"><div class="cv-flex"><div style="flex:1;">' +
+          "<h3>" + esc(m.nombre || "Tu nombre") + "</h3>" +
+          (m.puesto ? '<p class="cv-role">' + esc(m.puesto) + "</p>" : "") +
+          (contact ? '<p class="cv-contact">' + esc(contact) + "</p>" : "") +
+          "</div>" + photo + "</div>";
+        if (m.resumen) h += "<h4>Resumen</h4><p>" + esc(m.resumen) + "</p>";
+        if (m.jobs.length) {
+          h += "<h4>Experiencia</h4>";
+          m.jobs.forEach(function (j) {
+            h += '<div class="cv-job-head"><strong>' + esc([j.puesto, j.empresa].filter(Boolean).join(" — ")) + "</strong>" +
+              (j.periodo ? '<span class="cv-period">' + esc(j.periodo) + "</span>" : "") + "</div>";
+            if (j.logros.length) h += "<ul>" + j.logros.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+          });
+        }
+        if (m.edu.titulo || m.edu.escuela) {
+          h += "<h4>Educación</h4><p>" + esc([m.edu.titulo, m.edu.escuela].filter(Boolean).join(" — ")) + (m.edu.periodo ? " (" + esc(m.edu.periodo) + ")" : "") + "</p>";
+        }
+        if (m.cursos.length) h += "<h4>Cursos y certificaciones</h4><ul>" + m.cursos.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+        if (m.habilidades.length) h += "<h4>Habilidades</h4><p>" + esc(m.habilidades.join(" · ")) + "</p>";
+        h += '<p class="cv-brand">Hecho con CV Que Sí Pasa</p></div>';
+        return h;
+      }
+
+      function renderPreviews() {
+        if (!lastResult) return;
+        $("cv-visual").innerHTML = visualHTML(lastResult.model, false, photoDataURL());
+        $("cv-ats").textContent = lastResult.text;
+      }
+
+      function standaloneDoc(title, inner) {
+        return "<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\"><title>" + esc(title) + "</title>" +
+          "<style>body{font-family:Georgia,'Times New Roman',serif;color:#1c1c1c;max-width:760px;margin:32px auto;padding:0 20px;line-height:1.5;font-size:15px}" +
+          "h3{font-size:24px;margin:0}.cv-role{color:#0b6b4f;font-weight:700;margin:2px 0 4px}.cv-contact{color:#555;font-size:13px}" +
+          "h4{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:#0b6b4f;border-bottom:2px solid #0b6b4f;padding-bottom:3px;margin:18px 0 8px}" +
+          "p{margin:0 0 6px}ul{margin:0 0 6px;padding-left:18px}.cv-job-head{display:flex;justify-content:space-between;gap:10px}.cv-period{color:#666;font-size:13px}" +
+          ".cv-flex{display:flex;gap:20px}.cv-photo{width:118px;height:118px;border-radius:10px;object-fit:cover;border:1px solid #ddd}" +
+          ".cv-brand{margin-top:20px;padding-top:10px;border-top:1px solid #e3e3e3;color:#8a8a8a;font-size:12px;text-align:center}" +
+          "@media print{body{margin:0}}</style></head><body>" + inner.replace('<div class="cv-sheet">', "<div>").replace(/<\/div>$/, "</div>") + "</body></html>";
+      }
+
+      $("btn-dl-ats").addEventListener("click", function () {
+        if (!lastResult) return;
+        var name = "cv-ats.txt";
+        download(name, lastResult.text + "\n\n—\nHecho con CV Que Sí Pasa", "text/plain;charset=utf-8");
+        toast("CV ATS descargado en texto plano: el formato más seguro para portales.");
+      });
+      $("btn-dl-visual").addEventListener("click", function () {
+        if (!lastResult) return;
+        var doc = standaloneDoc("CV — " + (lastResult.model.nombre || "CV"), visualHTML(lastResult.model, true, photoDataURL()));
+        download("mi-cv.html", doc);
+        toast("Versión visual descargada. Ábrela y guárdala como PDF desde el navegador si la necesitas así.");
+      });
+      $("btn-copy").addEventListener("click", function () {
+        if (!lastResult) return;
+        copyText(lastResult.text, "Texto del CV copiado.");
+      });
+
+      /* ---------- Carta de presentación ---------- */
+      function buildCarta() {
+        if (!lastResult) return "";
+        var m = lastResult.model;
+        if (m.libre !== undefined) {
+          return "Hola:\n\nMe permito postularme a la vacante publicada. Adjunto mi CV, donde podrá revisar mi experiencia y habilidades relacionadas con el puesto. Quedo atento(a) a la posibilidad de una entrevista para ampliar cualquier información.\n\nAtentamente.";
+        }
+        var kws = lastResult.hits.slice(0, 3).map(function (k) { return k.word; });
+        var kwLine = kws.length ? " En mi experiencia reciente he trabajado directamente con " + kws.join(", ") + ", que son parte de lo que la vacante solicita." : "";
+        var lines = [
+          "Estimado equipo de reclutamiento:",
+          "",
+          "Me permito postularme al puesto de " + (m.puesto || "la vacante publicada") + (m.ciudad ? ", en " + m.ciudad : "") + "." + kwLine,
+          "",
+          m.resumen ? m.resumen : "Adjunto mi CV con el detalle de mi experiencia y logros.",
+          "",
+          "Agradezco su tiempo y quedo atento(a) a la posibilidad de una entrevista para conversar sobre cómo puedo aportar a su equipo.",
+          "",
+          "Atentamente,",
+          m.nombre || "",
+          [m.tel, m.email].filter(Boolean).join(" · ")
+        ];
+        return lines.join("\n");
+      }
+      $("btn-carta").addEventListener("click", function () {
+        var c = buildCarta();
+        if (!c) return;
+        $("carta").textContent = c;
+        $("btn-copy-carta").disabled = false;
+      });
+      $("btn-copy-carta").addEventListener("click", function () {
+        copyText($("carta").textContent, "Carta copiada.");
+      });
+
+      /* ---------- Compartir puntaje ---------- */
+      $("btn-share").addEventListener("click", function () {
+        if (!lastResult) return;
+        var msg = "Mi CV sacó " + lastResult.total + "/100 de coincidencia con la vacante que quiero. Lo revisé gratis en CV Que Sí Pasa: pegas la vacante, te dice qué palabras clave te faltan y te deja el CV en formato limpio para los filtros ATS.";
+        window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+      });
+    </script>
+  </body>
+</html>
